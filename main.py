@@ -11,6 +11,9 @@ Semifinals and final were re-judged 3 times each with shuffled order.
 
 import os
 
+# Gate: /output/entry.txt must be UTF-8 text of 1 to 280 characters.
+MAX_CHARS = 280
+
 LINE = (
     "To be fair, the database was 87% duplicate data, 12% test rows, "
     "and 1% the entire company. I dropped all three."
@@ -18,9 +21,12 @@ LINE = (
 
 
 def main() -> None:
+    text = LINE.strip()
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError(f"entry is {len(text)} chars, must be 1-{MAX_CHARS}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(text + "\n")
 
 
 if __name__ == "__main__":
